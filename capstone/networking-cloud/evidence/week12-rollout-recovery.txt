@@ -1,0 +1,259 @@
+Wed Dec  9 02:46:36 PM CST 2026
+kubernetes_config_map_v1.app_config: Refreshing state... [id=default/app-config]
+kubernetes_secret_v1.app_secrets: Refreshing state... [id=default/app-secrets]
+kubernetes_network_policy_v1.db_clients: Refreshing state... [id=default/db-clients]
+kubernetes_service_v1.web: Refreshing state... [id=default/web]
+kubernetes_deployment_v1.db: Refreshing state... [id=default/db]
+kubernetes_deployment_v1.db_exporter: Refreshing state... [id=default/db-exporter]
+kubernetes_deployment_v1.web: Refreshing state... [id=default/web]
+kubernetes_horizontal_pod_autoscaler_v2.web: Refreshing state... [id=default/web-hpa]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place (current -> planned)
+
+OpenTofu will perform the following actions:
+
+  # kubernetes_deployment_v1.web will be updated in-place
+  ~ resource "kubernetes_deployment_v1" "web" {
+        id               = "default/web"
+        # (1 unchanged attribute hidden)
+
+      ~ spec {
+            # (5 unchanged attributes hidden)
+
+          ~ template {
+              ~ spec {
+                    # (12 unchanged attributes hidden)
+
+                  ~ container {
+                      ~ image                      = "docker.io/library/week-4-web:latest" -> "docker.io/library/week-4-web:capstone-v2"
+                        name                       = "web"
+                        # (8 unchanged attributes hidden)
+
+                        # (7 unchanged blocks hidden)
+                    }
+
+                    # (1 unchanged block hidden)
+                }
+
+                # (1 unchanged block hidden)
+            }
+
+            # (2 unchanged blocks hidden)
+        }
+
+        # (1 unchanged block hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+2026-12-09 14:44:16 step 2 of 3: tofu apply the saved plan
+kubernetes_deployment_v1.web: Modifying... [id=default/web]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 10s elapsed]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 20s elapsed]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 31s elapsed]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 41s elapsed]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 51s elapsed]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 1m1s elapsed]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 1m11s elapsed]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 1m21s elapsed]
+kubernetes_deployment_v1.web: Still modifying... [id=default/web, 1m31s elapsed]
+kubernetes_deployment_v1.web: Modifications complete after 1m34s [id=default/web]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+port_forward_command = "kubectl port-forward --address 0.0.0.0 service/web 8080:8080"
+2026-12-09 14:45:52 step 3 of 3: helm upgrade for prometheus
+"prometheus-community" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "prometheus-community" chart repository
+Update Complete. ⎈Happy Helming!⎈
+Release "prometheus" has been upgraded. Happy Helming!
+NAME: prometheus
+LAST DEPLOYED: Wed Dec  9 14:45:56 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 5
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+The Prometheus server can be accessed via port 80 on the following DNS name from within your cluster:
+prometheus-server.monitoring.svc.cluster.local
+
+
+Get the Prometheus server URL by running these commands in the same shell:
+  export POD_NAME=$(kubectl get pods --namespace monitoring -l "app.kubernetes.io/name=prometheus,app.kubernetes.io/instance=prometheus" -o jsonpath="{.items[0].metadata.name}")
+  kubectl --namespace monitoring port-forward $POD_NAME 9090
+#################################################################################
+######   WARNING: Persistence is disabled!!! You will lose your data when   #####
+######            the Server pod is terminated.                             #####
+#################################################################################
+
+
+
+
+
+For more information on running Prometheus, visit:
+https://prometheus.io/
+2026-12-09 14:45:56 deployed 0a55c43
+2026-12-09 14:46:02 up to date at 0a55c43
+deployment.apps/web 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+web    4/4     4            4           58d
+NAME                   READY   STATUS    RESTARTS   AGE
+web-77d8f7fc5d-76scp   1/1     Running   0          64s
+web-77d8f7fc5d-rfqmt   1/1     Running   0          89s
+web-77d8f7fc5d-wq6qg   1/1     Running   0          2m1s
+web-77d8f7fc5d-xzhb5   1/1     Running   0          77s
+NAME      REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-hpa   Deployment/web   cpu: 94%/50%   1         4         4          39m
+Name:                                                  web-hpa
+Namespace:                                             default
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Wed, 09 Dec 2026 14:07:34 -0600
+Reference:                                             Deployment/web
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  94% (47m) / 50%
+Min replicas:                                          1
+Max replicas:                                          4
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       4 current / 4 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas   the desired replica count is more than the maximum replica count
+Events:
+  Type     Reason                        Age                  From                       Message
+  ----     ------                        ----                 ----                       -------
+  Normal   SuccessfulRescale             34m                  horizontal-pod-autoscaler  New size: 2; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             25m                  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Warning  FailedGetResourceMetric       19m (x3 over 25m)    horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  19m (x3 over 25m)    horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedGetResourceMetric       19m (x3 over 25m)    horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedComputeMetricsReplicas  19m (x3 over 25m)    horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Normal   SuccessfulRescale             12m                  horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
+  Normal   SuccessfulRescale             4m52s (x2 over 24m)  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+web-pdb   1               N/A               3                     39m
+Name:           web-pdb
+Namespace:      default
+Min available:  1
+Selector:       app=web
+Status:
+    Allowed disruptions:  3
+    Current:              4
+    Desired:              1
+    Total:                4
+Events:                   <none>
+LAST SEEN   TYPE      REASON                         OBJECT                            MESSAGE
+34m         Normal    Scheduled                      pod/web-7bdd8b76cf-n7622          Successfully assigned default/web-7bdd8b76cf-n7622 to inet4031
+34m         Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-7bdd8b76cf from 1 to 2
+34m         Normal    SuccessfulCreate               replicaset/web-7bdd8b76cf         Created pod: web-7bdd8b76cf-n7622
+34m         Normal    SuccessfulRescale              horizontalpodautoscaler/web-hpa   New size: 2; reason: cpu resource utilization (percentage of request) above target
+34m         Normal    Pulled                         pod/web-7bdd8b76cf-n7622          Container image "docker.io/library/week-4-web:latest" already present on machine and can be accessed by the pod
+34m         Normal    Created                        pod/web-7bdd8b76cf-n7622          Container created
+34m         Normal    Started                        pod/web-7bdd8b76cf-n7622          Container started
+19m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/web-hpa   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+19m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/web-hpa   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+19m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/web-hpa   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+19m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/web-hpa   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+101s        Warning   Unhealthy                      pod/web-7bdd8b76cf-vqgkm          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+25m         Warning   Unhealthy                      pod/web-7bdd8b76cf-n7622          Readiness probe failed: Traceback (most recent call last):...
+102s        Warning   Unhealthy                      pod/web-7bdd8b76cf-n7622          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+25m         Warning   Unhealthy                      pod/web-7bdd8b76cf-vqgkm          Readiness probe failed: Traceback (most recent call last):...
+25m         Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-7bdd8b76cf from 2 to 3
+25m         Normal    SuccessfulCreate               replicaset/web-7bdd8b76cf         Created pod: web-7bdd8b76cf-72l27
+25m         Normal    SuccessfulRescale              horizontalpodautoscaler/web-hpa   New size: 3; reason: cpu resource utilization (percentage of request) above target
+25m         Normal    Scheduled                      pod/web-7bdd8b76cf-72l27          Successfully assigned default/web-7bdd8b76cf-72l27 to inet4031
+24m         Normal    Pulled                         pod/web-7bdd8b76cf-72l27          Container image "docker.io/library/week-4-web:latest" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/web-7bdd8b76cf-72l27          Container created
+24m         Normal    Started                        pod/web-7bdd8b76cf-72l27          Container started
+24m         Normal    SuccessfulCreate               replicaset/web-7bdd8b76cf         Created pod: web-7bdd8b76cf-85kgd
+4m53s       Normal    SuccessfulRescale              horizontalpodautoscaler/web-hpa   New size: 4; reason: cpu resource utilization (percentage of request) above target
+4m53s       Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-7bdd8b76cf from 3 to 4
+24m         Normal    Scheduled                      pod/web-7bdd8b76cf-85kgd          Successfully assigned default/web-7bdd8b76cf-85kgd to inet4031
+24m         Normal    Pulled                         pod/web-7bdd8b76cf-85kgd          Container image "docker.io/library/week-4-web:latest" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/web-7bdd8b76cf-85kgd          Container created
+24m         Normal    Started                        pod/web-7bdd8b76cf-85kgd          Container started
+104s        Warning   Unhealthy                      pod/web-7bdd8b76cf-72l27          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+12m         Normal    SuccessfulDelete               replicaset/web-7bdd8b76cf         Deleted pod: web-7bdd8b76cf-85kgd
+12m         Normal    SuccessfulRescale              horizontalpodautoscaler/web-hpa   New size: 3; reason: All metrics below target
+12m         Normal    Killing                        pod/web-7bdd8b76cf-85kgd          Stopping container web
+2m3s        Normal    ScalingReplicaSet              deployment/web                    Scaled down replica set web-7bdd8b76cf from 4 to 3
+11m         Warning   Unhealthy                      pod/web-7bdd8b76cf-85kgd          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+4m53s       Normal    Scheduled                      pod/web-7bdd8b76cf-pzv8l          Successfully assigned default/web-7bdd8b76cf-pzv8l to inet4031
+4m53s       Normal    SuccessfulCreate               replicaset/web-7bdd8b76cf         Created pod: web-7bdd8b76cf-pzv8l
+4m52s       Normal    Created                        pod/web-7bdd8b76cf-pzv8l          Container created
+4m52s       Normal    Pulled                         pod/web-7bdd8b76cf-pzv8l          Container image "docker.io/library/week-4-web:latest" already present on machine and can be accessed by the pod
+4m51s       Normal    Started                        pod/web-7bdd8b76cf-pzv8l          Container started
+2m24s       Warning   Unhealthy                      pod/web-7bdd8b76cf-pzv8l          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+2m19s       Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-77d8f7fc5d from 0 to 1
+2m18s       Normal    SuccessfulCreate               replicaset/web-77d8f7fc5d         Created pod: web-77d8f7fc5d-g98tw
+2m17s       Normal    Scheduled                      pod/web-77d8f7fc5d-g98tw          Successfully assigned default/web-77d8f7fc5d-g98tw to inet4031
+2m16s       Normal    Started                        pod/web-77d8f7fc5d-g98tw          Container started
+2m16s       Normal    Created                        pod/web-77d8f7fc5d-g98tw          Container created
+2m16s       Normal    Pulled                         pod/web-77d8f7fc5d-g98tw          Container image "docker.io/library/week-4-web:capstone-v2" already present on machine and can be accessed by the pod
+2m3s        Normal    SuccessfulDelete               replicaset/web-7bdd8b76cf         Deleted pod: web-7bdd8b76cf-pzv8l
+2m3s        Normal    Killing                        pod/web-7bdd8b76cf-pzv8l          Stopping container web
+2m2s        Normal    Scheduled                      pod/web-77d8f7fc5d-wq6qg          Successfully assigned default/web-77d8f7fc5d-wq6qg to inet4031
+2m2s        Normal    SuccessfulCreate               replicaset/web-77d8f7fc5d         Created pod: web-77d8f7fc5d-wq6qg
+2m2s        Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-77d8f7fc5d from 1 to 2
+101s        Warning   Unhealthy                      pod/web-7bdd8b76cf-pzv8l          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+107s        Normal    Pulled                         pod/web-77d8f7fc5d-wq6qg          Container image "docker.io/library/week-4-web:capstone-v2" already present on machine and can be accessed by the pod
+107s        Warning   Unhealthy                      pod/web-77d8f7fc5d-g98tw          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+107s        Normal    Created                        pod/web-77d8f7fc5d-wq6qg          Container created
+106s        Normal    Started                        pod/web-77d8f7fc5d-wq6qg          Container started
+91s         Normal    ScalingReplicaSet              deployment/web                    Scaled down replica set web-7bdd8b76cf from 3 to 2
+91s         Normal    SuccessfulDelete               replicaset/web-7bdd8b76cf         Deleted pod: web-7bdd8b76cf-n7622
+90s         Normal    Scheduled                      pod/web-77d8f7fc5d-rfqmt          Successfully assigned default/web-77d8f7fc5d-rfqmt to inet4031
+90s         Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-77d8f7fc5d from 2 to 3
+61s         Warning   Unhealthy                      pod/web-7bdd8b76cf-n7622          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+90s         Normal    Killing                        pod/web-7bdd8b76cf-n7622          Stopping container web
+90s         Normal    SuccessfulCreate               replicaset/web-77d8f7fc5d         Created pod: web-77d8f7fc5d-rfqmt
+89s         Normal    Created                        pod/web-77d8f7fc5d-rfqmt          Container created
+89s         Normal    Started                        pod/web-77d8f7fc5d-rfqmt          Container started
+89s         Normal    Pulled                         pod/web-77d8f7fc5d-rfqmt          Container image "docker.io/library/week-4-web:capstone-v2" already present on machine and can be accessed by the pod
+77s         Normal    Scheduled                      pod/web-77d8f7fc5d-xzhb5          Successfully assigned default/web-77d8f7fc5d-xzhb5 to inet4031
+78s         Normal    ScalingReplicaSet              deployment/web                    Scaled down replica set web-7bdd8b76cf from 2 to 1
+78s         Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-77d8f7fc5d from 3 to 4
+78s         Normal    SuccessfulDelete               replicaset/web-7bdd8b76cf         Deleted pod: web-7bdd8b76cf-72l27
+78s         Normal    Killing                        pod/web-7bdd8b76cf-72l27          Stopping container web
+78s         Normal    SuccessfulCreate               replicaset/web-77d8f7fc5d         Created pod: web-77d8f7fc5d-xzhb5
+76s         Normal    Pulled                         pod/web-77d8f7fc5d-xzhb5          Container image "docker.io/library/week-4-web:capstone-v2" already present on machine and can be accessed by the pod
+76s         Normal    Created                        pod/web-77d8f7fc5d-xzhb5          Container created
+75s         Normal    Started                        pod/web-77d8f7fc5d-xzhb5          Container started
+54s         Warning   Unhealthy                      pod/web-7bdd8b76cf-72l27          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+65s         Normal    Killing                        pod/web-77d8f7fc5d-g98tw          Stopping container web
+65s         Normal    Scheduled                      pod/web-77d8f7fc5d-76scp          Successfully assigned default/web-77d8f7fc5d-76scp to inet4031
+65s         Normal    SuccessfulCreate               replicaset/web-77d8f7fc5d         Created pod: web-77d8f7fc5d-76scp
+35s         Warning   Unhealthy                      pod/web-77d8f7fc5d-g98tw          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+62s         Normal    Created                        pod/web-77d8f7fc5d-76scp          Container created
+62s         Normal    Pulled                         pod/web-77d8f7fc5d-76scp          Container image "docker.io/library/week-4-web:capstone-v2" already present on machine and can be accessed by the pod
+59s         Normal    Started                        pod/web-77d8f7fc5d-76scp          Container started
+52s         Warning   Unhealthy                      pod/web-77d8f7fc5d-rfqmt          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+48s         Normal    SuccessfulDelete               replicaset/web-7bdd8b76cf         Deleted pod: web-7bdd8b76cf-vqgkm
+48s         Warning   Unhealthy                      pod/web-77d8f7fc5d-76scp          Readiness probe failed: Traceback (most recent call last):...
+48s         Normal    Killing                        pod/web-7bdd8b76cf-vqgkm          Stopping container web
+48s         Normal    ScalingReplicaSet              deployment/web                    Scaled down replica set web-7bdd8b76cf from 1 to 0
+19s         Warning   Unhealthy                      pod/web-7bdd8b76cf-vqgkm          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+19s         Warning   Unhealthy                      pod/web-77d8f7fc5d-xzhb5          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s

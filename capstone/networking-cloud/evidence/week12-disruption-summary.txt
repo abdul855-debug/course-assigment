@@ -1,0 +1,37 @@
+Date: December 9, 2026
+
+Pod deletion time: 14:45:31 CST
+Deleted pod: web-77d8f7fc5d-g98tw
+Pod deletion: Successful
+Rollout observed in progress: 14:45:38 CST
+Rollout completion observed: 14:45:50 CST
+New image: week-4-web:capstone-v2
+Rollout status: Successful
+HPA replicas: 4
+HPA CPU utilization: 77%
+HPA CPU target: 50%
+PDB allowed disruptions: 3
+
+Original evidence files were not saved because
+the terminal was in the home directory.
+Results were recovered from terminal output.
+
+Final resilience test results:
+Test start (estimated): 14:44:31 CST
+Test end: 14:48:31 CST
+Duration: 4 minutes
+Total HTTP requests: 7099
+Successful HTTP requests: 7099
+HTTP failure rate: 0.00%
+Average response time: 166 ms
+P95 response time: 874.9 ms
+Request rate: 29.575251 requests/sec
+Dropped iterations: 101
+Interrupted iterations: 0
+
+The pod deletion and rolling update occurred
+during the load test.
+
+The required HTTP failure threshold passed.
+The additional zero dropped iterations
+threshold failed.

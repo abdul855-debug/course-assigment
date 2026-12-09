@@ -1,0 +1,52 @@
+Wed Dec  9 02:09:01 PM CST 2026
+NAME      REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-hpa   Deployment/web   cpu: 24%/50%   1         4         1          87s
+Name:                                                  web-hpa
+Namespace:                                             default
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Wed, 09 Dec 2026 14:07:34 -0600
+Reference:                                             Deployment/web
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  24% (12m) / 50%
+Min replicas:                                          1
+Max replicas:                                          4
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       1 current / 1 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:           <none>
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+web-pdb   1               N/A               0                     89s
+Name:           web-pdb
+Namespace:      default
+Min available:  1
+Selector:       app=web
+Status:
+    Allowed disruptions:  0
+    Current:              1
+    Desired:              1
+    Total:                1
+Events:                   <none>
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+db-cd464c66f-npvzn             1/1     Running   0          37d   10.42.0.26   inet4031   <none>           <none>
+db-exporter-5bd684db7b-2rkwr   1/1     Running   0          37d   10.42.0.28   inet4031   <none>           <none>
+web-7bdd8b76cf-vqgkm           1/1     Running   0          37d   10.42.0.27   inet4031   <none>           <none>
+NAME                           CPU(cores)   MEMORY(bytes)   
+db-cd464c66f-npvzn             17m          26Mi            
+db-exporter-5bd684db7b-2rkwr   1m           9Mi             
+web-7bdd8b76cf-vqgkm           10m          33Mi            

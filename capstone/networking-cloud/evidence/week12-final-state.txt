@@ -1,0 +1,38 @@
+Wed Dec  9 03:16:24 PM CST 2026
+NAME       STATUS   ROLES           AGE   VERSION
+inet4031   Ready    control-plane   65d   v1.36.5+k3s1
+NAME                           READY   STATUS    RESTARTS      AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+db-cd464c66f-npvzn             1/1     Running   0             37d   10.42.0.26   inet4031   <none>           <none>
+db-exporter-6658789bc7-psv8k   1/1     Running   0             22m   10.42.0.40   inet4031   <none>           <none>
+web-7f56b786cc-b7dsd           1/1     Running   0             22m   10.42.0.39   inet4031   <none>           <none>
+web-7f56b786cc-mkj26           1/1     Running   0             18m   10.42.0.43   inet4031   <none>           <none>
+web-7f56b786cc-qfh5x           1/1     Running   0             21m   10.42.0.41   inet4031   <none>           <none>
+web-7f56b786cc-vbwhg           1/1     Running   1 (20m ago)   21m   10.42.0.42   inet4031   <none>           <none>
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+db            ClusterIP   10.43.181.227   <none>        5432/TCP   58d
+db-exporter   ClusterIP   10.43.13.73     <none>        9187/TCP   37d
+kubernetes    ClusterIP   10.43.0.1       <none>        443/TCP    65d
+web           ClusterIP   10.43.130.29    <none>        8080/TCP   58d
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME   ENDPOINTS                                                     AGE
+web    10.42.0.39:5000,10.42.0.41:5000,10.42.0.42:5000 + 1 more...   58d
+db     10.42.0.26:5432                                               58d
+NAME      REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-hpa   Deployment/web   cpu: 18%/50%   1         4         4          68m
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+web-pdb   1               N/A               3                     68m
+Name:         db-clients
+Namespace:    default
+Created on:   2026-11-02 05:44:29 -0600 CST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=db
+  Allowing ingress traffic:
+    To Port: 5432/TCP
+    From:
+      PodSelector: app=web,db-access=allowed
+    From:
+      PodSelector: app=db-exporter,db-access=allowed
+  Not affecting egress traffic
+  Policy Types: Ingress
