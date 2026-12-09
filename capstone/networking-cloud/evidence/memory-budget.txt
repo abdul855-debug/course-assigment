@@ -1,0 +1,10 @@
+Baseline web replicas: 1
+Memory limit per web pod: 128Mi
+Maximum HPA replicas: 4
+Additional replicas: 3 x 128Mi = 384Mi
+Temporary rollout replica: 128Mi
+Temporary debug pod: 64Mi
+Total planned additional memory: 576Mi
+Maximum allowed: 768Mi
+Remaining budget: 192Mi
+Database replicas remain unchanged.
