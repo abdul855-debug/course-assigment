@@ -1,0 +1,83 @@
+Wed Dec  9 03:11:15 PM CST 2026
+Name:         db-clients
+Namespace:    default
+Created on:   2026-11-02 05:44:29 -0600 CST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=db
+  Allowing ingress traffic:
+    To Port: 5432/TCP
+    From:
+      PodSelector: app=web
+    From:
+      PodSelector: app=db-exporter
+  Not affecting egress traffic
+  Policy Types: Ingress
+NAME                           READY   STATUS    RESTARTS      AGE   LABELS
+db-cd464c66f-npvzn             1/1     Running   0             37d   app=db,pod-template-hash=cd464c66f
+db-exporter-6658789bc7-psv8k   1/1     Running   0             17m   app=db-exporter,db-access=allowed,pod-template-hash=6658789bc7
+web-7f56b786cc-b7dsd           1/1     Running   0             17m   app=web,db-access=allowed,pod-template-hash=7f56b786cc
+web-7f56b786cc-mkj26           1/1     Running   0             13m   app=web,db-access=allowed,pod-template-hash=7f56b786cc
+web-7f56b786cc-qfh5x           1/1     Running   0             16m   app=web,db-access=allowed,pod-template-hash=7f56b786cc
+web-7f56b786cc-vbwhg           1/1     Running   1 (15m ago)   15m   app=web,db-access=allowed,pod-template-hash=7f56b786cc
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     16 100     16   0      0    162      0                              0100     16 100     16   0      0    162      0                              0100     16 100     16   0      0    162      0                              0
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Wed, 09 Dec 2026 21:11:20 GMT
+Content-Type: application/json
+Content-Length: 16
+Connection: close
+
+{"status":"ok"}
+Web to database: CONNECTED
+Wed Dec  9 03:11:54 PM CST 2026
+Name:         db-clients
+Namespace:    default
+Created on:   2026-11-02 05:44:29 -0600 CST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=db
+  Allowing ingress traffic:
+    To Port: 5432/TCP
+    From:
+      PodSelector: app=web
+    From:
+      PodSelector: app=db-exporter
+  Not affecting egress traffic
+  Policy Types: Ingress
+NAME       READY   STATUS    RESTARTS   AGE   LABELS
+netcheck   1/1     Running   0          11s   app=web
+Testing database access without authorization label:
+db.default.svc.cluster.local (10.43.181.227:5432) open
+Connection exit code: 0
+Wed Dec  9 03:14:16 PM CST 2026
+Name:         db-clients
+Namespace:    default
+Created on:   2026-11-02 05:44:29 -0600 CST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=db
+  Allowing ingress traffic:
+    To Port: 5432/TCP
+    From:
+      PodSelector: app=web,db-access=allowed
+    From:
+      PodSelector: app=db-exporter,db-access=allowed
+  Not affecting egress traffic
+  Policy Types: Ingress
+NAME       READY   STATUS    RESTARTS   AGE   LABELS
+netcheck   1/1     Running   0          6s    app=web
+Testing unauthorized database access:
+command terminated with exit code 1
+Connection exit code: 1
+Testing authorized web database access:
+Web to database: CONNECTED
+Testing authorized debug pod:
+pod/netcheck labeled
+db.default.svc.cluster.local (10.43.181.227:5432) open
+Authorized connection exit code: 0

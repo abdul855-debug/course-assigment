@@ -1,0 +1,52 @@
+Wed Dec  9 02:50:03 PM CST 2026
+Testing DNS:
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Name:	db.default.svc.cluster.local
+Address: 10.43.181.227
+
+
+** server can't find db.cluster.local: NXDOMAIN
+
+** server can't find db.cluster.local: NXDOMAIN
+
+** server can't find db.svc.cluster.local: NXDOMAIN
+
+** server can't find db.svc.cluster.local: NXDOMAIN
+
+*** Can't find db.umn.edu: No answer
+*** Can't find db.umn.edu: No answer
+
+command terminated with exit code 1
+Testing web connection:
+{"status":"ok"}
+Testing unauthorized database connection:
+command terminated with exit code 1
+Database connection exit code: 1
+Wed Dec  9 02:50:44 PM CST 2026
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Name:	db.default.svc.cluster.local
+Address: 10.43.181.227
+
+
+BusyBox v1.36.1 (2023-05-18 22:34:17 UTC) multi-call binary.
+
+Usage: nc [OPTIONS] HOST PORT  - connect
+nc [OPTIONS] -l -p PORT [HOST] [PORT]  - listen
+
+	-e PROG	Run PROG after connect (must be last)
+	-l	Listen mode, for inbound connects
+	-lk	With -e, provides persistent server
+	-p PORT	Local port
+	-s ADDR	Local address
+	-w SEC	Timeout for connects and final net reads
+	-i SEC	Delay interval for lines sent
+	-n	Don't do DNS resolution
+	-u	UDP mode
+	-b	Allow broadcasts
+	-v	Verbose
+	-o FILE	Hex dump traffic
+	-z	Zero-I/O mode (scanning)

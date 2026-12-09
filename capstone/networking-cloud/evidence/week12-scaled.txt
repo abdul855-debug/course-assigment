@@ -1,0 +1,96 @@
+Wed Dec  9 02:36:57 PM CST 2026
+NAME      REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-hpa   Deployment/web   cpu: 16%/50%   1         4         3          29m
+Name:                                                  web-hpa
+Namespace:                                             default
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Wed, 09 Dec 2026 14:07:34 -0600
+Reference:                                             Deployment/web
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  16% (8m) / 50%
+Min replicas:                                          1
+Max replicas:                                          4
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       3 current / 3 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:
+  Type     Reason                        Age                From                       Message
+  ----     ------                        ----               ----                       -------
+  Normal   SuccessfulRescale             24m                horizontal-pod-autoscaler  New size: 2; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             15m                horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             15m                horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Warning  FailedGetResourceMetric       10m (x3 over 16m)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  10m (x3 over 16m)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedGetResourceMetric       10m (x3 over 15m)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedComputeMetricsReplicas  10m (x3 over 15m)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Normal   SuccessfulRescale             2m34s              horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+web-pdb   1               N/A               2                     29m
+Name:           web-pdb
+Namespace:      default
+Min available:  1
+Selector:       app=web
+Status:
+    Allowed disruptions:  2
+    Current:              3
+    Desired:              1
+    Total:                3
+Events:                   <none>
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+db-cd464c66f-npvzn             1/1     Running   0          37d   10.42.0.26   inet4031   <none>           <none>
+db-exporter-5bd684db7b-2rkwr   1/1     Running   0          37d   10.42.0.28   inet4031   <none>           <none>
+web-7bdd8b76cf-72l27           1/1     Running   0          15m   10.42.0.30   inet4031   <none>           <none>
+web-7bdd8b76cf-n7622           1/1     Running   0          24m   10.42.0.29   inet4031   <none>           <none>
+web-7bdd8b76cf-vqgkm           1/1     Running   0          37d   10.42.0.27   inet4031   <none>           <none>
+LAST SEEN   TYPE      REASON                         OBJECT                            MESSAGE
+24m         Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-7bdd8b76cf from 1 to 2
+24m         Normal    SuccessfulRescale              horizontalpodautoscaler/web-hpa   New size: 2; reason: cpu resource utilization (percentage of request) above target
+24m         Normal    SuccessfulCreate               replicaset/web-7bdd8b76cf         Created pod: web-7bdd8b76cf-n7622
+24m         Normal    Scheduled                      pod/web-7bdd8b76cf-n7622          Successfully assigned default/web-7bdd8b76cf-n7622 to inet4031
+24m         Normal    Started                        pod/web-7bdd8b76cf-n7622          Container started
+24m         Normal    Pulled                         pod/web-7bdd8b76cf-n7622          Container image "docker.io/library/week-4-web:latest" already present on machine and can be accessed by the pod
+24m         Normal    Created                        pod/web-7bdd8b76cf-n7622          Container created
+10m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/web-hpa   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+10m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/web-hpa   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+10m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/web-hpa   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+10m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/web-hpa   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+15m         Warning   Unhealthy                      pod/web-7bdd8b76cf-vqgkm          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+15m         Warning   Unhealthy                      pod/web-7bdd8b76cf-n7622          Readiness probe failed: Traceback (most recent call last):...
+15m         Warning   Unhealthy                      pod/web-7bdd8b76cf-n7622          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+15m         Warning   Unhealthy                      pod/web-7bdd8b76cf-vqgkm          Readiness probe failed: Traceback (most recent call last):...
+15m         Normal    Scheduled                      pod/web-7bdd8b76cf-72l27          Successfully assigned default/web-7bdd8b76cf-72l27 to inet4031
+15m         Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-7bdd8b76cf from 2 to 3
+15m         Normal    SuccessfulCreate               replicaset/web-7bdd8b76cf         Created pod: web-7bdd8b76cf-72l27
+15m         Normal    SuccessfulRescale              horizontalpodautoscaler/web-hpa   New size: 3; reason: cpu resource utilization (percentage of request) above target
+15m         Normal    Pulled                         pod/web-7bdd8b76cf-72l27          Container image "docker.io/library/week-4-web:latest" already present on machine and can be accessed by the pod
+15m         Normal    Created                        pod/web-7bdd8b76cf-72l27          Container created
+15m         Normal    Started                        pod/web-7bdd8b76cf-72l27          Container started
+15m         Normal    ScalingReplicaSet              deployment/web                    Scaled up replica set web-7bdd8b76cf from 3 to 4
+15m         Normal    SuccessfulCreate               replicaset/web-7bdd8b76cf         Created pod: web-7bdd8b76cf-85kgd
+15m         Normal    SuccessfulRescale              horizontalpodautoscaler/web-hpa   New size: 4; reason: cpu resource utilization (percentage of request) above target
+15m         Normal    Scheduled                      pod/web-7bdd8b76cf-85kgd          Successfully assigned default/web-7bdd8b76cf-85kgd to inet4031
+15m         Normal    Pulled                         pod/web-7bdd8b76cf-85kgd          Container image "docker.io/library/week-4-web:latest" already present on machine and can be accessed by the pod
+14m         Normal    Created                        pod/web-7bdd8b76cf-85kgd          Container created
+14m         Normal    Started                        pod/web-7bdd8b76cf-85kgd          Container started
+14m         Warning   Unhealthy                      pod/web-7bdd8b76cf-72l27          Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+2m34s       Normal    SuccessfulDelete               replicaset/web-7bdd8b76cf         Deleted pod: web-7bdd8b76cf-85kgd
+2m34s       Normal    SuccessfulRescale              horizontalpodautoscaler/web-hpa   New size: 3; reason: All metrics below target
+2m34s       Normal    Killing                        pod/web-7bdd8b76cf-85kgd          Stopping container web
+2m34s       Normal    ScalingReplicaSet              deployment/web                    Scaled down replica set web-7bdd8b76cf from 4 to 3
+2m5s        Warning   Unhealthy                      pod/web-7bdd8b76cf-85kgd          Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
