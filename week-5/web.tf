@@ -26,7 +26,7 @@ resource "kubernetes_deployment_v1" "web" {
 
     template {
       metadata {
-        labels = { app = "web" }
+        labels = { app = "web", "db-access" = "allowed" }
       }
 
       spec {

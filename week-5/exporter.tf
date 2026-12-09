@@ -14,7 +14,7 @@ resource "kubernetes_deployment_v1" "db_exporter" {
 
     template {
       metadata {
-        labels = { app = "db-exporter" }
+        labels = { app = "db-exporter", "db-access" = "allowed" }
       }
 
       spec {
