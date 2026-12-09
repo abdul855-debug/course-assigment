@@ -14,13 +14,13 @@ resource "kubernetes_network_policy_v1" "db_clients" {
     ingress {
       from {
         pod_selector {
-          match_labels = { app = "web" }
+          match_labels = { app = "web", "db-access" = "allowed" }
         }
       }
 
       from {
         pod_selector {
-          match_labels = { app = "db-exporter" }
+          match_labels = { app = "db-exporter", "db-access" = "allowed" }
         }
       }
 
