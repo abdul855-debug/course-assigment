@@ -1,37 +1,62 @@
-# Week 11 Architecture Plan
+# Final Networking and Cloud Architecture
 
-## Initial Request Path
+## Request Path
 
 k6 on Ubuntu VM
   |
   v
-Web Service (10.43.130.29:8080)
+Web ClusterIP Service (TCP 8080)
   |
   v
-Web Pod
+Kubernetes service routing and endpoints
   |
   v
-DB Service (10.43.181.227:5432)
+Web Pods (TCP 5000, 1-4 replicas)
   |
   v
-Database Pod
+Database DNS and ClusterIP Service (TCP 5432)
+  |
+  v
+db-clients NetworkPolicy
+  |
+  v
+PostgreSQL Pod
+  |
+  v
+Persistent Volume Claim
 
-The cluster currently has one web replica and one
-database replica. The db-clients NetworkPolicy
-protects the database.
+## Availability
 
-## Planned Improvements
+The HPA scales the web deployment between one and
+four replicas using a CPU utilization target of 50%.
 
-I plan to add horizontal pod autoscaling so the
-application can handle increased traffic. I will
-also add a PodDisruptionBudget and test whether
-the application continues working when a web pod
-is deleted or a new image is deployed.
+The PDB requires at least one available web replica.
 
-The database will not be scaled. The maximum
-number of web replicas will be four, subject to
-the 768Mi additional memory budget.
+Rolling updates use maxUnavailable=0 and maxSurge=1.
 
-This is an initial architecture sketch. The full
-network path and policy behavior will be verified
-during later testing.
+## Network Security
+
+The database NetworkPolicy permits connections from
+web and db-exporter pods with db-access=allowed.
+
+Unauthorized pods cannot connect to PostgreSQL.
+
+## Resource Management
+
+Each web container has a memory request of 64Mi
+and a memory limit of 128Mi.
+
+Additional planned memory limits total 576Mi,
+below the 768Mi budget.
+
+The database remains a single replica.
+
+## Limitations
+
+The cluster runs on a single Kubernetes node.
+Node failure can interrupt the entire application.
+The database is not highly available.
+
+The rebuild VM required a temporary AppArmor
+exception for PostgreSQL. This is not a permanent
+security configuration.
