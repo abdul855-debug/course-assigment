@@ -1,0 +1,24 @@
+Sun Dec 13 04:33:17 PM CST 2026
+NAME               STATUS   ROLES           AGE   VERSION
+inet4031-rebuild   Ready    control-plane   46m   v1.36.5+k3s1
+NAME                           READY   STATUS    RESTARTS   AGE
+db-599cbb7db6-ctbb5            1/1     Running   0          3m29s
+db-exporter-6658789bc7-bsqpt   1/1     Running   0          96s
+web-7f56b786cc-dnbrp           1/1     Running   0          96s
+NAME      REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-hpa   Deployment/web   cpu: 16%/50%   1         4         1          81s
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+web-pdb   1               N/A               0                     42m
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+db            ClusterIP   10.43.152.106   <none>        5432/TCP   42m
+db-exporter   ClusterIP   10.43.182.107   <none>        9187/TCP   42m
+kubernetes    ClusterIP   10.43.0.1       <none>        443/TCP    46m
+web           ClusterIP   10.43.198.126   <none>        8080/TCP   42m
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Sun, 13 Dec 2026 22:33:18 GMT
+Content-Type: application/json
+Content-Length: 16
+Connection: close
+
+{"status":"ok"}

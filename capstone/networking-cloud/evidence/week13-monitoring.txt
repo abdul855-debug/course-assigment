@@ -1,0 +1,17 @@
+Sun Dec 13 04:42:22 PM CST 2026
+NAME       	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                      	APP VERSION
+prometheus 	monitoring 	1       	2026-12-13 16:41:18.741033617 -0600 CST	deployed	prometheus-29.35.0         	v3.15.0    
+traefik    	kube-system	1       	2026-12-13 21:47:28.160750882 +0000 UTC	deployed	traefik-40.1.5+up40.1.0    	v3.7.1     
+traefik-crd	kube-system	1       	2026-12-13 21:47:10.005225819 +0000 UTC	deployed	traefik-crd-40.1.5+up40.1.0	v3.7.1     
+NAME                                             READY   STATUS    RESTARTS   AGE
+prometheus-kube-state-metrics-86f6b846bf-cw4rx   1/1     Running   0          64s
+prometheus-prometheus-node-exporter-mzdnp        1/1     Running   0          64s
+prometheus-server-6944b769c9-vbkxh               2/2     Running   0          64s
+NAME                           READY   STATUS    RESTARTS   AGE
+db-599cbb7db6-ctbb5            1/1     Running   0          12m
+db-exporter-6658789bc7-bsqpt   1/1     Running   0          10m
+web-7f56b786cc-dnbrp           1/1     Running   0          10m
+web-7f56b786cc-j7qzh           1/1     Running   0          99s
+web-7f56b786cc-mcfch           1/1     Running   0          7m40s
+NAME      REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web-hpa   Deployment/web   cpu: 15%/50%   1         4         3          10m
